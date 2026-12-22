@@ -1,38 +1,34 @@
 class Solution {
 public:
     int shortestPathBinaryMatrix(vector<vector<int>>& grid) {
-        int n = grid.size();
-        if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1) {
+        int n=grid.size();
+        vector<vector<int>> dist(n, vector<int>(n, -1));
+        vector<pair<int, int>> traversal = {{0, 1},  {0, -1}, {1, 0},
+                                            {1, 1},  {1, -1}, {-1, 0},
+                                            {-1, 1}, {-1, -1}};
+        dist[0][0] = 1;
+        if(grid[0][0]==1){
             return -1;
         }
-
-        queue<tuple<int, int, int>> q;
-        q.push({0, 0, 1});
-        grid[0][0] = 1;
-
-        vector<vector<int>> directions = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1},
-                                          {0, 1},   {1, -1}, {1, 0},  {1, 1}};
+        queue<pair<int, int>> q;
+        q.push({0, 0});
 
         while (!q.empty()) {
-            auto [r, c, dist] = q.front();
+
+            auto [curr_x, curr_y] = q.front();
             q.pop();
 
-            if (r == n - 1 && c == n - 1) {
-                return dist;
-            }
+            for (auto& it : traversal) {
+                int i = curr_x + it.first;
+                int j = curr_y + it.second;
 
-            for (const auto& dir : directions) {
-                int nr = r + dir[0];
-                int nc = c + dir[1];
-
-                if (nr >= 0 && nr < n && nc >= 0 && nc < n &&
-                    grid[nr][nc] == 0) {
-                    grid[nr][nc] = 1;
-                    q.push({nr, nc, dist + 1});
+                if (i >= 0 && i < n && j >= 0 && j < n && dist[i][j] == -1 && grid[i][j]==0) {
+                    dist[i][j] = dist[curr_x][curr_y] + 1;
+                    q.push({i, j});
                 }
             }
         }
 
-        return -1;
+        return dist[n - 1][n - 1];
     }
 };
