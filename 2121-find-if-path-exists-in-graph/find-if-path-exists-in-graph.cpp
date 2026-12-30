@@ -6,11 +6,12 @@ public:
         
         vis[node]=1;
         if(node==dest) found=1;
-
         if(found) return;
+      
         for(auto &it:adj[node]){
             if(!vis[it]){
                 dfs(it,adj,vis);
+                if(found) return;
             }
         }
 
